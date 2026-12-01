@@ -5,6 +5,31 @@
       "name": "AuraReader",
       "codename": "firefly",
       "version": "0.5.9",
+      "firmwareVersion": "v0.5.9-firefly.alpha.81",
+      "installable": true,
+      "channel": "alpha.81",
+      "description": "AuraReader 阅读固件 · 严格 16 MiB 全量镜像",
+      "publishedAt": "2026-12-01T22:14:59+08:00",
+      "sha256": "80669038b0ceac8eef5326137958b6c00a9b47c0256555da04c5aa622aedeaef",
+      "size": 16777216,
+      "new_install_prompt_erase": true,
+      "builds": [
+        {
+          "chipFamily": "ESP32-S3",
+          "improv": false,
+          "parts": [
+            {
+              "path": "v0.5.9-firefly.alpha.81/AuraReader-v0.5.9-firefly.alpha.81-full-16MB.bin",
+              "offset": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "AuraReader",
+      "codename": "firefly",
+      "version": "0.5.9",
       "firmwareVersion": "v0.5.9-firefly.alpha.79-rc.79",
       "installable": true,
       "channel": "alpha.79-rc.79",

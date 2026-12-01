@@ -54,12 +54,12 @@ test("the verified AuraReader and official demo releases are presented as ready"
   assert.match(main, /固件 v\$\{availability\.version\} 烧录已暂停/);
 });
 
-test("the changelog presents rc.79 and rc.78-txt-layout", async () => {
+test("the changelog presents alpha.81 and rc.79", async () => {
  const html = await readFile(new URL("index.html", projectRoot), "utf8");
  const section = html.slice(html.indexOf('class="release-list"'), html.indexOf('id="faq"'));
- assert.ok(section.indexOf('rc.79') >= 0 && section.indexOf('rc.79') < section.indexOf('rc.78-txt-layout'));
+ assert.ok(section.indexOf('alpha.81') >= 0 && section.indexOf('alpha.81') < section.indexOf('rc.79'));
  assert.match(section, /升级时自动迁移旧版设置，保留原有偏好/);
- assert.match(section, /修复 TXT 提前分页/);
+ assert.match(section, /腰封背景模糊度支持 0%～100%/);
  assert.equal((section.match(/class="release-entry reveal"/g) ?? []).length, 2);
 });
 
