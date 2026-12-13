@@ -3,6 +3,32 @@
   "releases": [
     {
       "name": "AuraReader",
+      "codename": "公测版",
+      "version": "0.6.0",
+      "firmwareVersion": "v0.6.0-beta.22",
+      "displayName": "v0.6.0-beta.22",
+      "installable": true,
+      "channel": "beta.22",
+      "description": "支持 OTA 在线更新 · 公测版",
+      "publishedAt": "2026-12-14",
+      "sha256": "85e10f4e26b0d21be00b67028fa19bba7d38d54bbf1843ecf4fc303262d3c67b",
+      "size": 16777216,
+      "new_install_prompt_erase": true,
+      "builds": [
+        {
+          "chipFamily": "ESP32-S3",
+          "improv": false,
+          "parts": [
+            {
+              "path": "v0.6.0-beta.22/AuraReader-v0.6.0-beta.22-full-16MB.bin",
+              "offset": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "AuraReader",
       "codename": "firefly",
       "version": "0.5.9",
       "firmwareVersion": "v0.5.9-firefly.alpha.81",

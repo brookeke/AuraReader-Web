@@ -15,21 +15,21 @@ test("the web flasher publishes AuraReader and the official demo as complete ESP
   const demoBuild = officialDemo.builds.find((item) => item.chipFamily === "ESP32-S3");
 
   assert.equal(manifest.state, "available");
-  assert.equal(manifest.releases.length, 6);
-  assert.deepEqual(manifest.releases.slice(0, 4).map(({ firmwareVersion }) => firmwareVersion), ["v0.5.9-firefly.alpha.81", "v0.5.9-firefly.alpha.79-rc.79", "v0.5.9-firefly.alpha.79-rc.78-txt-layout", "v0.5.9-firefly.alpha.79-rc.78"]);
+  assert.equal(manifest.releases.length, 7);
+  assert.deepEqual(manifest.releases.slice(0, 5).map(({ firmwareVersion }) => firmwareVersion), ["v0.6.0-beta.22", "v0.5.9-firefly.alpha.81", "v0.5.9-firefly.alpha.79-rc.79", "v0.5.9-firefly.alpha.79-rc.78-txt-layout", "v0.5.9-firefly.alpha.79-rc.78"]);
   assert.ok(manifest.releases.every(({ firmwareVersion }) => firmwareVersion !== "v0.5.9-firefly.alpha.77"));
   assert.equal(auraReader.name, "AuraReader");
-  assert.equal(auraReader.codename, "firefly");
-  assert.equal(auraReader.version, "0.5.9");
-  assert.equal(auraReader.firmwareVersion, "v0.5.9-firefly.alpha.81");
+  assert.equal(auraReader.codename, "公测版");
+  assert.equal(auraReader.version, "0.6.0");
+  assert.equal(auraReader.firmwareVersion, "v0.6.0-beta.22");
   assert.equal(auraReader.installable, true);
-  assert.equal(auraReader.channel, "alpha.81");
+  assert.equal(auraReader.channel, "beta.22");
   assert.equal(auraReader.size, 0x1000000);
-  assert.match(auraReader.sha256, /^[a-f0-9]{64}$/);
+  assert.equal(auraReader.sha256, "85e10f4e26b0d21be00b67028fa19bba7d38d54bbf1843ecf4fc303262d3c67b");
   assert.ok(build, "expected an ESP32-S3 build");
   assert.deepEqual(build.parts, [
     {
-      path: "v0.5.9-firefly.alpha.81/AuraReader-v0.5.9-firefly.alpha.81-full-16MB.bin",
+      path: "v0.6.0-beta.22/AuraReader-v0.6.0-beta.22-full-16MB.bin",
       offset: 0,
     },
   ]);
@@ -53,7 +53,7 @@ test("the web flasher publishes AuraReader and the official demo as complete ESP
   }
 });
 
-test("the alpha.81 release can enter the flashing flow", async () => {
+test("the flasher defaults to beta.22 and keeps alpha.81 available for rollback", async () => {
   const html = await readFile(new URL("index.html", projectRoot), "utf8");
   const styles = await readFile(new URL("src/styles.css", projectRoot), "utf8");
   const main = await readFile(new URL("src/main.js", projectRoot), "utf8");
@@ -62,47 +62,20 @@ test("the alpha.81 release can enter the flashing flow", async () => {
     new URL("src/release-service.js", projectRoot)
   );
 
-  const availability = parseReleaseAvailability({
-    name: "AuraReader",
-    codename: "firefly",
-    version: "0.5.9",
-    state: "available",
-    installable: true,
-    channel: "alpha.81",
-    firmwareVersion: "v0.5.9-firefly.alpha.81",
-    size: 0x1000000,
-    sha256: "1".repeat(64),
-    builds: [{
-      chipFamily: "ESP32-S3",
-      parts: [{
-        path: "v0.5.9-firefly.alpha.81/AuraReader-v0.5.9-firefly.alpha.81-full-16MB.bin",
-        offset: 0,
-      }],
-    }],
-  });
-
-  assert.deepEqual(availability, {
-    state: "available",
-    codename: "firefly",
-    version: "0.5.9",
-    releases: [{
-      codename: "firefly",
-      version: "0.5.9",
-      firmwareVersion: "v0.5.9-firefly.alpha.81",
-      label: "firefly v0.5.9 alpha.81",
-      description: "严格 16 MiB 完整固件",
-      badge: "",
-      publishedAt: null,
-      channel: "alpha.81",
-      chipFamily: "ESP32-S3",
-      path: "./firmware/v0.5.9-firefly.alpha.81/AuraReader-v0.5.9-firefly.alpha.81-full-16MB.bin",
-      size: 0x1000000,
-      sha256: "1".repeat(64),
-    }],
-  });
+  const manifest = JSON.parse(await readFile(new URL("firmware/manifest.json", projectRoot), "utf8"));
+  const availability = parseReleaseAvailability(manifest);
+  const [latest, previous] = availability.releases;
+  assert.equal(availability.state, "available");
+  assert.equal(availability.version, "0.6.0");
+  assert.equal(latest.label, "v0.6.0-beta.22");
+  assert.equal(latest.firmwareVersion, latest.label);
+  assert.equal(latest.path, "./firmware/v0.6.0-beta.22/AuraReader-v0.6.0-beta.22-full-16MB.bin");
+  assert.equal(latest.chipFamily, "ESP32-S3");
+  assert.equal(previous.firmwareVersion, "v0.5.9-firefly.alpha.81");
+  assert.equal(availability.releases.at(-1).codename, "official-demo");
   assert.match(html, /id="release-status">正在读取固件状态/);
   assert.match(html, /class="flash-product-name">AuraReader<\/span>/);
-  assert.match(html, /class="flash-release-identity">\s*<span id="flash-release-codename">firefly<\/span>\s*<span id="flash-release-version">v0\.5\.9<\/span>\s*<span id="flash-release-channel">alpha\.81<\/span>/s);
+  assert.match(html, /class="flash-release-identity">\s*<span id="flash-release-codename">公测版<\/span>\s*<span id="flash-release-version">v0\.6\.0<\/span>\s*<span id="flash-release-channel">beta\.22<\/span>/s);
   assert.match(styles, /\.flash-release-identity\s*\{[^}]*font-size:\s*clamp\(1\.35rem,\s*2vw,\s*2rem\)/s);
   assert.match(main, /availability\.codename/);
   assert.match(html, /data-flow-next="erase"[^>]+disabled[^>]*>请先选择设备/s);
@@ -119,11 +92,32 @@ test("rollback selection distinguishes releases with the same semantic version",
   assert.equal(findReleaseByFirmwareVersion(releases, "v0.5.0-firefly.alpha.70"), releases[1]);
 });
 
-test("the merged image matches the verified release artifact", async () => {
+test("beta.22 ships both OTA slots and the verified application in the first slot", async () => {
+  const { releases } = JSON.parse(await readFile(new URL("firmware/manifest.json", projectRoot), "utf8"));
+  const [release] = releases;
+  const image = await readFile(new URL("firmware/" + release.builds[0].parts[0].path, projectRoot));
+  const partitions = new Map();
+  for (let pos = 0x8000; pos < 0x9000 && image.readUInt16LE(pos) === 0x50aa; pos += 32) {
+    const name = image.toString("ascii", pos + 12, pos + 28).split("\0")[0];
+    partitions.set(name, [image.readUInt32LE(pos + 4), image.readUInt32LE(pos + 8)]);
+  }
+  assert.deepEqual(partitions.get("otadata"), [0xf000, 0x2000]);
+  assert.deepEqual(partitions.get("ota_0"), [0x20000, 0x400000]);
+  assert.deepEqual(partitions.get("ota_1"), [0x420000, 0x400000]);
+  const [start] = partitions.get("ota_0");
+  const app = image.subarray(start, start + 3597360);
+  assert.equal(createHash("sha256").update(app).digest("hex"), "90ac37380688c91e98481a57fd8eb511648f45e64393015892f0ed1f0c32f869");
+  assert.equal(app[0], 0xe9);
+  assert.equal(app.toString("ascii", 0x30, 0x50).split("\0")[0], "0.6.0-beta.22");
+  assert.match(app.toString("ascii", 0x120, 0x140), /^AURAREADER-RIGHTS-NOTICE-1\.0/);
+  assert.equal(image.toString("ascii", 0x910000, 0x910007), "AURABMF");
+});
+
+test("alpha.81 keeps the original application layout for rollback", async () => {
   const manifest = JSON.parse(
     await readFile(new URL("firmware/manifest.json", projectRoot), "utf8"),
   );
-  const [release] = manifest.releases;
+  const release = manifest.releases.find((item) => item.firmwareVersion === "v0.5.9-firefly.alpha.81");
   const image = await readFile(
     new URL(`firmware/${release.builds[0].parts[0].path}`, projectRoot),
   );

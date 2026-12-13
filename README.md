@@ -41,7 +41,7 @@ pnpm verify
 - `VITE_API_BASE_URL`
 - `VITE_RELEASE_MANIFEST_URL`
 
-两者都不设置时，网站读取仓库内的 `firmware/manifest.json`，提供当前稳定固件。
+两者都不设置时，网站读取仓库内的 `firmware/manifest.json`，默认选中清单中的首个可用版本。
 
 ## 项目结构
 
@@ -97,15 +97,11 @@ pnpm verify
 
 ## 放置编译后的固件
 
-网页刷机使用单一合并镜像。当前文件放在：
+网页刷机默认选中 `v0.6.0-beta.22`。用户先备份设备数据，再用 USB 连接阅读器，在第二步选择「先擦除再写入」，最后确认执行。网站会自动获取并校验镜像。
 
-```text
-firmware/v0.5.9-firefly.alpha.79-rc.79/AuraReader-v0.5.9-firefly.alpha.79-rc.79-full-16MB.bin
-```
+发布新版本时，将 16 MiB 合并镜像放入对应的 `firmware/<版本号>/` 目录，并在 `firmware/manifest.json` 首项填写版本、路径、文件大小和 SHA-256。网页从 `0x0` 写入整片闪存，不能把 OTA 应用包作为网页刷写镜像。
 
-发布新版本时，新建 `firmware/vX.Y.Z-codename.prerelease/`，把合并镜像放入其中，并同步更新 `firmware/manifest.json` 的版本身份、`path`、`offset`、文件大小和 SHA-256。不要直接把单独的应用固件作为 `offset: 0` 发布。
-
-本版合并镜像包含：`0x0` 启动程序、`0x8000` 分区表、`0x10000` AuraReader 主程序、`0x910000` 系统字体。原始构建产物仍可分别保留在发布归档中，官网只需要托管合并后的 `.bin` 与 manifest。
+`beta.22` 的分区表位于 `0x8000`，两个 OTA 应用分区分别从 `0x20000` 和 `0x420000` 开始，系统字体位于 `0x910000`。`alpha.81` 的应用起始地址仍为 `0x10000`。
 
 ## 素材来源
 

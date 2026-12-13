@@ -21,14 +21,14 @@ test("the editorial homepage follows the planned information architecture", asyn
   assert.match(html, /data-version-options/);
 });
 
-test("public beta notes separate the OTA update from the web flasher's alpha build", async () => {
+test("public beta upgrade notes lead directly to the matching web flasher", async () => {
   const html = await readFile(new URL("index.html", projectRoot), "utf8");
   const section = html.slice(html.indexOf('class="release-list"'), html.indexOf('id="faq"'));
   const [latest] = section.split("</article>");
-  assert.match(html, /data-version-summary>firefly v0\.5\.9 alpha\.81</);
+  assert.match(html, /data-version-summary>v0\.6\.0-beta\.22</);
   assert.match(latest, /PUBLIC BETA.*v0\.6\.0-beta\.22.*datetime="2026-12-14"/s);
-  assert.match(latest, /<strong>本次为重要 OTA 更新。.*覆盖内部闪存。<\/strong>.*<h4>新增<\/h4>/s);
-  assert.match(latest, /AuraReader-full\.bin.*旧版镜像不适用于此次升级/);
+  assert.match(latest, /<strong>本次为重要 OTA 更新。.*href="#flasher">网页刷写工具<\/a>.*全量擦除会清空设备内部闪存，请先备份数据。.*v0\.6\.0-beta\.22.*「先擦除再写入」。<\/strong><\/p>\s*<h4>新增<\/h4>/s);
+  assert.match(html, /name="erase-mode" value="erase"[^>]*>\s*<span[^>]*><strong>先擦除再写入<\/strong>/);
 });
 
 test("key editorial headings stay intact across browser font metrics", async () => {
