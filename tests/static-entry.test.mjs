@@ -60,6 +60,12 @@ test("the changelog leads with beta.22 upgrade guidance and keeps alpha.81", asy
   const [latest, previous] = section.split("</article>");
   assert.match(latest, /v0\.6\.0-beta\.22/);
   assert.match(latest, /近 16 周.*阅读时间统计暂为实验性功能，仅供测试使用。.*<h4>改进<\/h4>/s);
+  assert.match(latest, /从 alpha\.81 升级到 beta\.22.*alpha\.82/);
+  assert.match(latest, /正式、公测或内测.*8 个网络.*管理保存 WiFi/s);
+  assert.match(latest, /设备时间已同步.*蓝牙翻页器翻页也会重置休眠计时.*TF 卡失联.*断点续传/s);
+  assert.match(latest, /href="https:\/\/dot\.mindreset\.tech\/download\/[^"]+">AuraReader-full\.bin/);
+  const notes = await readFile(new URL("CHANGELOG.md", projectRoot), "utf8");
+  for (const [, item] of latest.matchAll(/<li>([^<]+)<\/li>/g)) assert.ok(notes.includes(item));
   assert.match(previous, /v0\.5\.9-firefly\.alpha\.81/);
   assert.match(previous, /腰封背景模糊度支持 0%～100%/);
 });
