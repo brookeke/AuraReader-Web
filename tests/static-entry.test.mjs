@@ -54,13 +54,14 @@ test("the verified AuraReader and official demo releases are presented as ready"
   assert.match(main, /固件 v\$\{availability\.version\} 烧录已暂停/);
 });
 
-test("the changelog presents alpha.81 and rc.79", async () => {
- const html = await readFile(new URL("index.html", projectRoot), "utf8");
- const section = html.slice(html.indexOf('class="release-list"'), html.indexOf('id="faq"'));
- assert.ok(section.indexOf('alpha.81') >= 0 && section.indexOf('alpha.81') < section.indexOf('rc.79'));
- assert.match(section, /升级时自动迁移旧版设置，保留原有偏好/);
- assert.match(section, /腰封背景模糊度支持 0%～100%/);
- assert.equal((section.match(/class="release-entry reveal"/g) ?? []).length, 2);
+test("the changelog leads with beta.22 upgrade guidance and keeps alpha.81", async () => {
+  const html = await readFile(new URL("index.html", projectRoot), "utf8");
+  const section = html.slice(html.indexOf('class="release-list"'), html.indexOf('id="faq"'));
+  const [latest, previous] = section.split("</article>");
+  assert.match(latest, /v0\.6\.0-beta\.22/);
+  assert.match(latest, /近 16 周.*阅读时间统计暂为实验性功能，仅供测试使用。.*<h4>改进<\/h4>/s);
+  assert.match(previous, /v0\.5\.9-firefly\.alpha\.81/);
+  assert.match(previous, /腰封背景模糊度支持 0%～100%/);
 });
 
 test("the changelog displays at most the latest two releases", async () => {

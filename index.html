@@ -219,6 +219,35 @@
         </header>
         <div class="release-list" data-visible-limit="2">
           <article class="release-entry reveal">
+            <div class="release-meta"><p>PUBLIC BETA</p><h3>v0.6.0-beta.22</h3><time datetime="2026-12-14">2026.12.14</time></div>
+            <div>
+              <p><strong>本次为重要 OTA 更新。建议所有版本的用户先备份设备数据，再通过 USB 全量写入一次支持 OTA 的完整固件，方便后续在线更新。全量写入会覆盖内部闪存。</strong></p>
+              <h4>新增</h4>
+              <ul>
+                <li>点主页标语打开阅读统计，查看总阅读时长、阅读天数和连续阅读天数。下方列出最近三本书各自的今日阅读时长。</li>
+                <li>点右上角的 ↗ 查看当天每三小时的阅读时长和各书用时占比。点左上角标题，在同一行切换日、周、月和书籍。</li>
+                <li>周统计用柱状图展示每日时长，并标出日均时长和阅读最久的一天。月统计用日历热力图展示每天的阅读情况。</li>
+                <li>在「书籍」中筛选全部、在读或已读完的书，按阅读时长或进度排序，左右滑动翻页。点书名查看单书进度、累计时长、近 16 周热力图和阅读时段占比。</li>
+              </ul>
+              <p><strong>阅读时间统计暂为实验性功能，仅供测试使用。</strong></p>
+              <h4>改进</h4>
+              <ul>
+                <li>下载系统更新时，断网后会尝试重连。10 秒内未恢复连接时，页面会提示「网络连接断开，请重试」。</li>
+              </ul>
+              <h4>修复</h4>
+              <ul>
+                <li>修复退出系统更新后蓝牙翻页器可能无法自动重连的问题。开启自动重连后，若连接失败，可按提示唤醒翻页器。</li>
+                <li>修复连续点按连接按钮可能中断蓝牙配对的问题。</li>
+              </ul>
+              <h4>注意</h4>
+              <ul>
+                <li>USB 全量写入请下载 <a href="https://dot.mindreset.tech/download/Amse8wRMS1n7ExaHGAAAAAA">AuraReader-full.bin</a>（16 MiB）。本站刷写工具中的旧版镜像不适用于此次升级。</li>
+                <li>阅读时长从升级后开始记录，已有进度不会换算成历史时长。打开菜单或锁屏时暂停计时。</li>
+                <li>设备对时前的阅读时长只计入累计，不会补到具体日期。阅读记录保存在 TF 卡上，恢复出厂设置会清空记录。</li>
+              </ul>
+            </div>
+          </article>
+          <article class="release-entry reveal">
             <div class="release-meta"><p>ALPHA RELEASE</p><h3>v0.5.9-firefly.alpha.81</h3><time datetime="2026-12-01">2026.12.01</time></div>
             <div>
               <h4>新增</h4>
@@ -229,17 +258,6 @@
               <ul><li>修复部分 EPUB 在书架中不显示封面的问题。</li></ul>
               <h4>注意</h4>
               <ul><li>腰封仅在书籍阅读界面锁屏时生效，其他界面继续使用壁纸设置。</li><li>腰封字体放在 <code>Aura/fonts/</code>；自定义背景和图标放在 <code>Aura/WaistCover/</code>，背景要求 684×310 px，SVG/PNG 图标要求 40×40 px。</li></ul>
-            </div>
-          </article>
-          <article class="release-entry reveal">
-            <div class="release-meta"><p>RELEASE CANDIDATE</p><h3>v0.5.9-firefly.alpha.79-rc.79</h3><time datetime="2026-11-30">2026.11.30</time></div>
-            <div>
-              <h4>新增</h4>
-              <ul><li>随机壁纸可选「仅预设」「仅 SD」或「混合」。</li></ul>
-              <h4>改进</h4>
-              <ul><li>使用 SD 卡壁纸时，锁屏显示更快。</li><li>升级时自动迁移旧版设置，保留原有偏好。</li></ul>
-              <h4>修复</h4>
-              <ul><li>修复同时开启点击和滑动翻页时，九宫格点击可能抢先翻页的问题；此时点击翻页需抬起手指后才会翻页。</li><li>改善 Wi-Fi 搜索和连接的稳定性。</li></ul>
             </div>
           </article>
 

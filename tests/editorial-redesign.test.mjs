@@ -21,13 +21,14 @@ test("the editorial homepage follows the planned information architecture", asyn
   assert.match(html, /data-version-options/);
 });
 
-test("the changelog presents alpha.81 and rc.79", async () => {
- const html = await readFile(new URL("index.html", projectRoot), "utf8");
- const section = html.slice(html.indexOf('class="release-list"'), html.indexOf('id="faq"'));
- assert.ok(section.indexOf('alpha.81') >= 0 && section.indexOf('alpha.81') < section.indexOf('rc.79'));
- assert.match(section, /升级时自动迁移旧版设置，保留原有偏好/);
- assert.match(section, /腰封背景模糊度支持 0%～100%/);
- assert.equal((section.match(/class="release-entry reveal"/g) ?? []).length, 2);
+test("public beta notes separate the OTA update from the web flasher's alpha build", async () => {
+  const html = await readFile(new URL("index.html", projectRoot), "utf8");
+  const section = html.slice(html.indexOf('class="release-list"'), html.indexOf('id="faq"'));
+  const [latest] = section.split("</article>");
+  assert.match(html, /data-version-summary>firefly v0\.5\.9 alpha\.81</);
+  assert.match(latest, /PUBLIC BETA.*v0\.6\.0-beta\.22.*datetime="2026-12-14"/s);
+  assert.match(latest, /<strong>本次为重要 OTA 更新。.*覆盖内部闪存。<\/strong>.*<h4>新增<\/h4>/s);
+  assert.match(latest, /AuraReader-full\.bin.*旧版镜像不适用于此次升级/);
 });
 
 test("key editorial headings stay intact across browser font metrics", async () => {
